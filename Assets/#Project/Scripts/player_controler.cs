@@ -21,49 +21,33 @@ public class player_controler : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log("Test");
-
         // get component in children
         playerBod = GetComponentInChildren<Rigidbody2D>();
-        Debug.Log("RigidBody?" + playerBod.name);
-
+        // initialise jump count
         jump_count_cur = 0;
-
     }
 
+    // this is link to the new input system (if I am not mistaken),
+    //      from the PlayerInput Components, the behavior is set to "Send Messages",
+    //      which includes "OnJump"
     void OnJump()
     {
-        Debug.Log(jump_count_cur);
+        // check number of jump count
         if (jump_count_cur < jump_count_max)
         {
-            Debug.Log("Jump!");
             playerBod.linearVelocityY = 0;
             playerBod.AddForceY(jump_strength);
             jump_count_cur++;
-            Debug.Log("after ++ : " + jump_count_cur);
-
         }
     }
 
     void resetJumpCount()
     {
-        Debug.Log("Reset jump count");
         jump_count_cur = 0;
     }
 
     public void CollisionDetected()
     {
         resetJumpCount();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        // translate to 5 on the Y axis
-        // transform.Translate(0, 5, 0);
-
-        // get delta time: Time.deltaTime
-
-
     }
 }
