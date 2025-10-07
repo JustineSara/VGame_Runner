@@ -27,7 +27,8 @@ public class ObstacleGenerator : MonoBehaviour
             // 1. instantiate an object
             Instantiate(obstacle);
             // 2. set a new cooldown
-            cooldown = 0.5F;
+            // https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.Range.html
+            cooldown = Random.Range(min_cd, max_cd);
         }
     }
 }
